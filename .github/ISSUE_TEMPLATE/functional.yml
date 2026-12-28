@@ -1,0 +1,17 @@
+name: Interface issue
+description: Report a reproducible synthetic allocation, graph, filter or layout issue.
+title: "[Interface]: "
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Invented tray and steps
+      description: No actual material, mission, real records or personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result, browser and viewport
+    validations:
+      required: true
