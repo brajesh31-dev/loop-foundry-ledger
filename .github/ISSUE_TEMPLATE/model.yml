@@ -1,0 +1,16 @@
+name: Conservation discrepancy
+description: Report an incorrect bounded integer partition, rounding carry or comparison.
+title: "[Model]: "
+body:
+  - type: textarea
+    id: expected
+    attributes:
+      label: Fictional token batch/shares and independent expected arithmetic
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual partition or aggregate result
+    validations:
+      required: true
