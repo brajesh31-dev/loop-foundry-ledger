@@ -61,6 +61,14 @@ The SVG partition uses the same scale for each stream (three SVG units per token
 
 Default reference is Evenly grouped. The current Odd-count difference relative to reference is input 0, recover −5, reject +4, held +1. The three bin differences sum to the input difference. A changed total is explicitly noted. These are absolute whole-token counts, never efficiency, material yield percentages, improvements or operational comparisons.
 
+## Verified hosted source preview
+
+The [live conservation ledger](https://brajesh31-dev.github.io/loop-foundry-ledger/) was verified at exact [corrected source baseline edcb020](https://github.com/brajesh31-dev/loop-foundry-ledger/commit/edcb020d0bbeb44eb22cd8c3856b4e57eb4a25f4). [Pages run 52396080092](https://github.com/brajesh31-dev/loop-foundry-ledger/actions/runs/52396080092) and [CodeQL run 52396080096](https://github.com/brajesh31-dev/loop-foundry-ledger/actions/runs/52396080096) passed. An initial hosted browser assertion was corrected to inspect actual native option state instead of an enclosing select; the runtime remains unchanged. The actual public native browser interface was functional. Comprehensive independent public HTTP byte and public custom-404 byte auditing remain deferred due to a host access boundary, not verified publicly.
+
+The live default Odd-count tray displayed 100 = 43 + 28 + 29, conserved, with carry3. The fixed Evenly grouped reference displayed 100 input, 48/24/28 and current-minus-reference deltas 0/−5/+4/+1. Keyboard End on Rings recover stopped at 75% while 100% was disabled; the pending receipt retained the original applied counts. Lowering reject to 0% made 100% recover available; Apply produced 100 = 62 + 19 + 19. Setting Rings batch to 121 rejected it with “Rings: Batch must be 0–120 tokens.” and hid the old receipt. Reset restored the initial 100/43/28/29 and Rings 37/50%; the Sparse tray showed 10 = 1 + 3 + 6 and the different-input comparison note.
+
+The recorded security review showed zero open CodeQL, malware, Dependabot and secret-scanning alerts. These are point-in-time interface and security observations of a finite invented exercise, not real process, material yield or decision assurance. See [verification](docs/TESTING.md).
+
 ## Architecture and conceptual source
 
 ```text
