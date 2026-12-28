@@ -45,6 +45,17 @@ async function stream(page,id,values) {
   }
 }
 
+async function optionDisabled(page,selector,expected) {
+  // The Playwright disabled-state helper follows the wrapping label to its select.
+  // Inspect the actual option's native state instead, without retargeting.
+  const actual=await page.locator(selector).evaluate(option=>({
+    property:option.disabled,
+    pseudo:option.matches(':disabled'),
+    reflected:option.hasAttribute('disabled')
+  }));
+  assert.deepEqual(actual,{property:expected,pseudo:expected,reflected:expected});
+}
+
 async function overflow(page) {
   const result=await page.evaluate(()=>{
     const width=document.documentElement.clientWidth;
@@ -80,11 +91,18 @@ async function exercise(browser,url,width,reducedMotion) {
   assert.match(await page.locator('#compare-note').textContent(),/Same total input/);
   await overflow(page);
 
-  assert.equal(await page.locator('#recover-rings option[value="4"]').isDisabled(),true);
+  await optionDisabled(page,'#recover-rings option[value="4"]',true);
+  await optionDisabled(page,'#recover-rings option[value="3"]',false);
+  await page.locator('#recover-rings').focus();
+  await page.keyboard.press('End');
+  assert.equal(await page.locator('#recover-rings').inputValue(),'3');
+  await page.keyboard.press('ArrowDown');
+  assert.equal(await page.locator('#recover-rings').inputValue(),'3');
   await page.locator('#reject-rings').selectOption('0');
-  assert.equal(await page.locator('#recover-rings option[value="4"]').isEnabled(),true);
+  await optionDisabled(page,'#recover-rings option[value="4"]',false);
   await page.locator('#recover-rings').selectOption('4');
-  assert.equal(await page.locator('#reject-rings option[value="1"]').isDisabled(),true);
+  await optionDisabled(page,'#reject-rings option[value="1"]',true);
+  await optionDisabled(page,'#reject-rings option[value="0"]',false);
   assert.equal(await page.locator('#pending').isVisible(),true);
   await totals(page,[100,43,28,29,3]);
   await page.locator('#apply').focus();
