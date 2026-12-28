@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An original fictional token partition ledger: discrete shares, integer floor, held remainder and exact conservation.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://brajesh31-dev.github.io/loop-foundry-ledger/">
+<link rel="stylesheet" href="./style.css?v=15f4cd474302">
+<link rel="icon" href="./foundry.svg?v=00eb1dc1107e" type="image/svg+xml">
+<title>Loop Foundry Ledger | Toy token conservation</title>
+</head>
+<body>
+<a class="skip" href="#bench-title">Skip to allocation controls</a>
+<header class="mast"><span class="mark">LF<span>/</span></span><span>Counted forms · allocation folio</span><span>Tray series 01</span></header>
+<main>
+<section class="hero">
+<div><p class="kicker">Every token has somewhere to go</p><h1>Loop<br>Foundry<br><i>Ledger.</i></h1><p>Set four small invented batches, choose discrete shares, and read a conserved whole-token partition. The remainder is visible rather than quietly discarded.</p></div>
+<img src="./foundry.svg?v=00eb1dc1107e" alt="Original illustration of abstract geometric counters on a ruled graphite and rust ledger">
+</section>
+<p class="notice"><strong>Fictional arithmetic only.</strong> Recover, reject and held are names for three abstract counting bins. No material treatment, recycling method, machinery, real waste, mission engineering, physical process or environmental outcome is represented.</p>
+<p id="loading" role="status">Opening the local tray catalogue…</p>
+<section id="load-error" hidden><p>Tray catalogue unavailable or invalid.</p><button id="retry">Retry</button></section>
+<section id="lab" hidden>
+<div class="bench-head"><div><p class="kicker">01 / set the allocation</p><h2 id="bench-title" tabindex="-1">Four token streams.</h2></div><label>Current scenario<select id="scenario"></select></label></div>
+<p class="small" id="scenario-description"></p>
+<p>Each batch is a whole number 0–120. Recover and reject shares are quarters of the original batch, together at most 100%. Reduce one declared share before increasing the other when necessary. Held receives every unassigned token, including floor-rounding remainder.</p>
+<div id="streams"></div>
+<div class="actions"><button id="apply">Apply allocation</button><button id="reset" class="subtle">Reset current tray</button><span id="pending" hidden>Inputs changed. Showing last applied result until Apply.</span></div>
+<p id="error" role="alert" hidden></p>
+<section id="result" hidden>
+<div class="receipt"><p class="kicker">02 / conserved receipt</p><div class="totals">
+<div><strong id="total-input">—</strong><span>Input tokens</span></div>
+<div><strong id="total-recover">—</strong><span>Recover bin</span></div>
+<div><strong id="total-reject">—</strong><span>Reject bin</span></div>
+<div><strong id="total-held">—</strong><span>Held bin</span></div>
+<div><strong id="total-carry">—</strong><span>Of held: rounding carry</span></div>
+</div><p id="conservation" role="status" aria-live="polite"></p><p id="empty" hidden>No tokens in this valid empty tray; all counts are zero.</p></div>
+<section class="workbench"><div class="partition"><p class="kicker">03 / partition plate</p><h2>Every count on one scale.</h2><p class="small">All stream bars use the same 0–120 scale. Segment lengths are actual integer bin counts, not suggested material rates.</p><svg id="flow" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four token batch partitions"></svg>
+<div class="legend"><span><i class="recover"></i> Recover</span><span><i class="reject"></i> Reject</span><span><i class="held"></i> Held (includes carry)</span></div></div>
+<aside class="formula"><p class="kicker">04 / floor rule</p><h2>Whole tokens only.</h2><p><code>recover = floor(N × r / 4)</code></p><p><code>reject = floor(N × j / 4)</code></p><p><code>held = N − recover − reject</code></p><p>Planned held is the floor of its declared remainder share. Carry is actual held minus planned held. These are bookkeeping labels, not material yields.</p></aside></section>
+<section class="table-section"><p class="kicker">05 / text partition ledger</p><h2>Per-stream arithmetic.</h2><div id="ledger"></div></section>
+<section class="comparison"><div class="bench-head"><div><p class="kicker">06 / compare a fixed tray</p><h2>Current versus reference.</h2></div><label>Reference scenario<select id="reference"></select></label></div>
+<p>The reference is the original, fixed preset. Comparison uses last applied current counts, not pending edits. Deltas are whole-token differences, not rates, efficiency or recommendations.</p><div id="compare-table"></div><p id="compare-note"></p></section>
+</section>
+<section class="context"><p class="kicker">07 / limits</p><h2>A conserved count is not a physical result.</h2><p>The toy model has no equipment, treatment, actual material flow, physical constraints, cost, energy, contamination, waste safety, operational planning or sustainability claims. The official <a href="https://www.spaceappschallenge.org/2025/challenges/">NASA Space Apps 2025 challenge index</a> lists SpaceTrash Hack: Revolutionizing Recycling on Mars, providing broad conceptual inspiration for reuse and conservation. This original exercise uses no actual mission data or participant materials and is not a submission, entry, award or affiliated project.</p></section>
+</section>
+</main>
+<footer>Loop Foundry Ledger · independent invented counting exercise · no uploads, external computation or storage</footer>
+<script type="module" src="./app.mjs?v=59a36428aa53"></script>
+</body>
+</html>
